@@ -88,26 +88,18 @@ struct MenuBarView: View {
             HStack(spacing: 6) {
                 Image(systemName: "lock.shield.fill")
                     .foregroundStyle(.orange)
-                Text(settings.consumeEvents ? "Accessibility Permission Needed" : "Input Monitoring Permission Needed")
+                Text("Accessibility Permission Needed")
                     .font(.system(size: 12, weight: .semibold))
             }
 
-            Text(
-                settings.consumeEvents
-                    ? "Enable SideVol in Privacy & Security → Accessibility to block browser Back/Forward."
-                    : "Enable SideVol in Privacy & Security → Input Monitoring to use mouse side buttons. No keyboard input is read."
-            )
-            .font(.system(size: 11))
-            .foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
+            Text("Enable SideVol in Privacy & Security → Accessibility so mouse side buttons control volume only.")
+                .font(.system(size: 11))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 8) {
                 Button {
-                    if settings.consumeEvents {
-                        monitor.requestAccessibilityPermission()
-                    } else {
-                        monitor.requestInputMonitoringPermission()
-                    }
+                    monitor.requestAccessibilityPermission()
                 } label: {
                     Label("Open Settings", systemImage: "gearshape.fill")
                         .font(.system(size: 11.5, weight: .medium))
@@ -315,8 +307,6 @@ struct MenuBarView: View {
             Toggle("Hold button to repeat", isOn: $settings.holdToRepeat)
                 .font(.system(size: 12))
             Toggle("Show on-screen volume HUD", isOn: $settings.showHUD)
-                .font(.system(size: 12))
-            Toggle("Block browser Back / Forward (Accessibility)", isOn: $settings.consumeEvents)
                 .font(.system(size: 12))
 
             if settings.isRunningInAppBundle {

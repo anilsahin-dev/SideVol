@@ -6,7 +6,6 @@ import Combine
 
 @MainActor
 final class MouseEventMonitor: ObservableObject {
-    @Published private(set) var isInputMonitoringGranted: Bool = false
     @Published private(set) var isAccessibilityGranted: Bool = false
     @Published private(set) var isTapActive: Bool = false
     @Published private(set) var lastDetectedButton: Int?
@@ -17,36 +16,25 @@ final class MouseEventMonitor: ObservableObject {
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
     private var permissionPollTimer: Timer?
-    private var cancellables = Set<AnyCancellable>()
 
     private var repeatDelayWorkItem: DispatchWorkItem?
     private var repeatTimer: Timer?
     private var activeHeldButton: Int?
 
     var hasRequiredPermission: Bool {
-        settings.consumeEvents ? isAccessibilityGranted : isInputMonitoringGranted
+        isAccessibilityGranted
     }
 
     init(settings: SettingsStore, audio: AudioController) {
         self.settings = settings
         self.audio = audio
-
-        settings.$consumeEvents
-            .dropFirst()
-            .receive(on: RunLoop.main)
-            .sink { [weak self] _ in
-                self?.restartTapForCurrentMode()
-            }
-            .store(in: &cancellables)
-
         refreshPermissionAndStart()
     }
 
     func refreshPermissionAndStart() {
-        isInputMonitoringGranted = CGPreflightListenEventAccess()
         isAccessibilityGranted = AXIsProcessTrusted()
 
-        if hasRequiredPermission {
+        if isAccessibilityGranted {
             stopPermissionPolling()
             if eventTap == nil {
                 startEventTap()
@@ -54,30 +42,6 @@ final class MouseEventMonitor: ObservableObject {
         } else {
             stopEventTap()
             startPermissionPolling()
-        }
-    }
-
-    func restartTapForCurrentMode() {
-        stopRepeat()
-        stopEventTap()
-        refreshPermissionAndStart()
-    }
-
-    func requestInputMonitoringPermission() {
-        NSApp.activate(ignoringOtherApps: true)
-        let granted = CGRequestListenEventAccess()
-        isInputMonitoringGranted = granted
-        if granted {
-            refreshPermissionAndStart()
-        } else {
-            openInputMonitoringSettings()
-            startPermissionPolling()
-        }
-    }
-
-    func openInputMonitoringSettings() {
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
-            NSWorkspace.shared.open(url)
         }
     }
 
@@ -115,9 +79,8 @@ final class MouseEventMonitor: ObservableObject {
         permissionPollTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
                 guard let self else { return }
-                self.isInputMonitoringGranted = CGPreflightListenEventAccess()
                 self.isAccessibilityGranted = AXIsProcessTrusted()
-                if self.hasRequiredPermission {
+                if self.isAccessibilityGranted {
                     self.stopPermissionPolling()
                     self.startEventTap()
                 }
@@ -138,13 +101,12 @@ final class MouseEventMonitor: ObservableObject {
             (1 << CGEventType.otherMouseUp.rawValue) |
             (1 << CGEventType.otherMouseDragged.rawValue)
 
-        let tapOptions: CGEventTapOptions = settings.consumeEvents ? .defaultTap : .listenOnly
         let userInfo = Unmanaged.passUnretained(self).toOpaque()
 
         guard let tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
-            options: tapOptions,
+            options: .defaultTap,
             eventsOfInterest: mask,
             callback: { proxy, type, event, refcon in
                 guard let refcon else { return Unmanaged.passUnretained(event) }
@@ -258,18 +220,18 @@ final class MouseEventMonitor: ObservableObject {
             if let mapped = action(for: buttonNumber) {
                 executeAction(mapped)
                 startRepeat(for: buttonNumber, action: mapped)
-                return settings.consumeEvents ? nil : Unmanaged.passUnretained(event)
+                return nil
             }
         } else if type == .otherMouseUp {
             if activeHeldButton == buttonNumber {
                 stopRepeat()
             }
             if action(for: buttonNumber) != nil {
-                return settings.consumeEvents ? nil : Unmanaged.passUnretained(event)
+                return nil
             }
         } else if type == .otherMouseDragged {
             if action(for: buttonNumber) != nil {
-                return settings.consumeEvents ? nil : Unmanaged.passUnretained(event)
+                return nil
             }
         }
 

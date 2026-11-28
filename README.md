@@ -29,13 +29,12 @@
 | Feature | Details |
 | :--- | :--- |
 | **Instant Side-Button Volume** | Maps **Side Forward (Button 5)** → Volume + and **Side Back (Button 4)** → Volume − out of the box. |
-| **Minimal Permissions** | Uses read-only **Input Monitoring** (`.listenOnly`) by default — no Accessibility permission required, and **no keyboard events are ever read**. |
+| **Volume-Only Side Buttons** | Automatically consumes mapped side-button clicks so browsers and Finder never accidentally go Back/Forward. |
 | **Flexible Mapping & Swap** | One-click **Swap**, Middle Click / Buttons 6–8 support, optional **Mute** button, plus a live **Last pressed** button detector. |
 | **Hold-to-Repeat** | Press and hold a side button to smoothly ramp system volume up or down. |
 | **16-Segment Volume HUD** | Translucent, non-intrusive floating HUD on the active display (toggleable). |
 | **Step Size Presets** | Quick presets (`3%`, `6.25%`, `10%`, `12.5%`) plus a fine-grained slider (`2%`–`15%`). |
 | **Live CoreAudio Sync** | Stays synced with macOS keyboard volume keys and active output device changes (Speakers, AirPods, HDMI, USB DACs). |
-| **Optional Back/Forward Blocking** | Opt-in toggle to consume side-button clicks so browsers/Finder don't navigate away (uses Accessibility when enabled). |
 | **Native & Lightweight** | Pure SwiftUI + CoreAudio + CoreGraphics, `LSUIElement` menu bar app with native **Launch at Login** (`SMAppService`). |
 
 ---
@@ -67,8 +66,8 @@ open /Applications/SideVol.app
 SideVol is built with **privacy first** — no network access, no analytics, no keyboard listeners, and no file access.
 
 1. Click the **SideVol** icon in your menu bar.
-2. Click **Open Settings** → macOS opens **System Settings → Privacy & Security → Input Monitoring**.
-3. Toggle **SideVol** on. (If it isn't listed yet, click **Show App** in SideVol and drag `SideVol.app` into the Input Monitoring list.)
+2. Click **Open Settings** → macOS opens **System Settings → Privacy & Security → Accessibility**.
+3. Toggle **SideVol** on. (If it isn't listed yet, click **Show App** in SideVol and drag `SideVol.app` into the Accessibility list.)
 4. SideVol detects the permission automatically within 1–2 seconds — no restart needed.
 
 <details>
@@ -76,16 +75,9 @@ SideVol is built with **privacy first** — no network access, no analytics, no 
 
 Because local/open-source builds are ad-hoc signed, macOS can occasionally cache an older app signature if you rebuild `SideVol.app`:
 
-1. Open **System Settings → Privacy & Security → Input Monitoring**.
+1. Open **System Settings → Privacy & Security → Accessibility**.
 2. Select **SideVol**, click the **−** button to remove the stale entry.
 3. Click **+** (or drag `/Applications/SideVol.app` into the list) and re-enable it.
-
-</details>
-
-<details>
-<summary><strong>Optional: Blocking browser Back / Forward navigation</strong></summary>
-
-By default, SideVol only requests **Input Monitoring** so it never asks for full Accessibility control. If you also want SideVol to *swallow* side-button clicks so browsers and Finder won't go Back/Forward, enable **"Block browser Back / Forward (Accessibility)"** in the popover and grant **Accessibility** permission when prompted.
 
 </details>
 

@@ -55,7 +55,6 @@ final class SettingsStore: ObservableObject {
         static let volumeDownButton = "sidevol.volumeDownButton"
         static let muteButton = "sidevol.muteButton"
         static let stepPercent = "sidevol.stepPercent"
-        static let consumeEvents = "sidevol.consumeEvents.v2"
         static let holdToRepeat = "sidevol.holdToRepeat"
         static let showHUD = "sidevol.showHUD"
     }
@@ -80,10 +79,6 @@ final class SettingsStore: ObservableObject {
         didSet { defaults.set(stepPercent, forKey: Keys.stepPercent) }
     }
 
-    @Published var consumeEvents: Bool {
-        didSet { defaults.set(consumeEvents, forKey: Keys.consumeEvents) }
-    }
-
     @Published var holdToRepeat: Bool {
         didSet { defaults.set(holdToRepeat, forKey: Keys.holdToRepeat) }
     }
@@ -101,7 +96,6 @@ final class SettingsStore: ObservableObject {
             Keys.volumeDownButton: MouseButtonOption.sideBack.rawValue,
             Keys.muteButton: MouseButtonOption.disabled.rawValue,
             Keys.stepPercent: 6.25,
-            Keys.consumeEvents: true,
             Keys.holdToRepeat: true,
             Keys.showHUD: true
         ])
@@ -111,7 +105,6 @@ final class SettingsStore: ObservableObject {
         self.volumeDownButton = defaults.integer(forKey: Keys.volumeDownButton)
         self.muteButton = defaults.integer(forKey: Keys.muteButton)
         self.stepPercent = defaults.double(forKey: Keys.stepPercent)
-        self.consumeEvents = defaults.bool(forKey: Keys.consumeEvents)
         self.holdToRepeat = defaults.bool(forKey: Keys.holdToRepeat)
         self.showHUD = defaults.bool(forKey: Keys.showHUD)
 

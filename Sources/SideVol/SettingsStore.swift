@@ -55,7 +55,7 @@ final class SettingsStore: ObservableObject {
         static let volumeDownButton = "sidevol.volumeDownButton"
         static let muteButton = "sidevol.muteButton"
         static let stepPercent = "sidevol.stepPercent"
-        static let consumeEvents = "sidevol.consumeEvents"
+        static let consumeEvents = "sidevol.consumeEvents.v2"
         static let holdToRepeat = "sidevol.holdToRepeat"
         static let showHUD = "sidevol.showHUD"
     }
@@ -101,7 +101,7 @@ final class SettingsStore: ObservableObject {
             Keys.volumeDownButton: MouseButtonOption.sideBack.rawValue,
             Keys.muteButton: MouseButtonOption.disabled.rawValue,
             Keys.stepPercent: 6.25,
-            Keys.consumeEvents: true,
+            Keys.consumeEvents: false,
             Keys.holdToRepeat: true,
             Keys.showHUD: true
         ])

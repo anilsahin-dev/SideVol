@@ -9,8 +9,8 @@ struct MenuBarView: View {
         VStack(alignment: .leading, spacing: 14) {
             headerSection
 
-            if !monitor.isAccessibilityGranted {
-                accessibilityBanner
+            if !monitor.hasRequiredPermission {
+                permissionBanner
             }
 
             volumeCard
@@ -66,40 +66,52 @@ struct MenuBarView: View {
     }
 
     private var statusColor: Color {
-        if !monitor.isAccessibilityGranted { return .orange }
+        if !monitor.hasRequiredPermission { return .orange }
         if !settings.isEnabled { return .secondary }
         return monitor.isTapActive ? .green : .orange
     }
 
     private var statusText: String {
-        if !monitor.isAccessibilityGranted { return "Permission needed" }
+        if !monitor.hasRequiredPermission { return "Permission needed" }
         if !settings.isEnabled { return "Paused" }
         return monitor.isTapActive ? "Active" : "Starting..."
     }
 
-    private var accessibilityBanner: some View {
+    private var permissionBanner: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
                 Image(systemName: "hand.raised.fill")
                     .foregroundStyle(.orange)
-                Text("Accessibility Permission Required")
+                Text(settings.consumeEvents ? "Accessibility Permission Required" : "Input Monitoring Required")
                     .font(.system(size: 12, weight: .semibold))
             }
 
-            Text("SideVol needs Accessibility access to listen for mouse side buttons and map them to system volume.")
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+            Text(
+                settings.consumeEvents
+                    ? "Blocking browser Back/Forward requires Accessibility access. Turn off blocking below to use Input Monitoring only."
+                    : "SideVol only needs Input Monitoring to listen for mouse side buttons. No keyboard events are read."
+            )
+            .font(.system(size: 11))
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 8) {
                 Button("Grant Access") {
-                    monitor.requestAccessibilityPermission()
+                    if settings.consumeEvents {
+                        monitor.requestAccessibilityPermission()
+                    } else {
+                        monitor.requestInputMonitoringPermission()
+                    }
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.small)
 
                 Button("Open Settings") {
-                    monitor.openAccessibilitySettings()
+                    if settings.consumeEvents {
+                        monitor.openAccessibilitySettings()
+                    } else {
+                        monitor.openInputMonitoringSettings()
+                    }
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.small)
@@ -216,7 +228,7 @@ struct MenuBarView: View {
 
             Slider(value: $settings.stepPercent, in: 2...15, step: 0.25)
 
-            Toggle("Block browser Back / Forward", isOn: $settings.consumeEvents)
+            Toggle("Block browser Back / Forward (Accessibility)", isOn: $settings.consumeEvents)
                 .font(.system(size: 12))
             Toggle("Hold button to repeat", isOn: $settings.holdToRepeat)
                 .font(.system(size: 12))

@@ -36,7 +36,7 @@ struct SideVolApp: App {
     }
 
     private var menuBarIcon: String {
-        if !monitor.isAccessibilityGranted {
+        if !monitor.hasRequiredPermission {
             return "exclamationmark.triangle.fill"
         }
         if !settings.isEnabled {

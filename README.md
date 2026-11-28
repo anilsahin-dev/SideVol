@@ -45,15 +45,17 @@ You can also run directly with Swift Package Manager during development:
 swift run
 ```
 
-## Granting Accessibility Permission
+## Permissions
 
-macOS requires **Accessibility** permission to intercept global mouse side-button events (`CGEventTap`):
+SideVol is designed to request the **minimum possible permissions**:
 
-1. Click the **SideVol** icon in your menu bar.
-2. Click **Grant Access** (or **Open Settings** → *Privacy & Security → Accessibility*).
-3. Enable the toggle next to **SideVol**.
+- **Default mode (Input Monitoring only):** Uses a read-only `CGEventTap (.listenOnly)` filtered strictly to extra mouse buttons (`otherMouseDown` / `otherMouseUp`). No keyboard events are listened to, and **Accessibility permission is not required**.
+  1. Click the **SideVol** icon in your menu bar.
+  2. Click **Grant Access** (or **Open Settings** → *Privacy & Security → Input Monitoring*).
+  3. Enable the toggle next to **SideVol**.
+- **Optional — Block browser Back / Forward:** If you enable *"Block browser Back / Forward"* in the menu bar popover, macOS requires **Accessibility** permission so SideVol can consume side-button events before they reach browsers or Finder.
 
-SideVol automatically detects the permission change and activates within 1–2 seconds — no restart required.
+SideVol automatically detects permission changes within 1–2 seconds — no restart required.
 
 ## Project Structure
 

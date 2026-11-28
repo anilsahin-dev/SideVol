@@ -6,6 +6,7 @@ import Combine
 
 @MainActor
 final class MouseEventMonitor: ObservableObject {
+    @Published private(set) var isInputMonitoringGranted: Bool = false
     @Published private(set) var isAccessibilityGranted: Bool = false
     @Published private(set) var isTapActive: Bool = false
     @Published private(set) var lastDetectedButton: Int?
@@ -16,22 +17,36 @@ final class MouseEventMonitor: ObservableObject {
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
     private var permissionPollTimer: Timer?
+    private var cancellables = Set<AnyCancellable>()
 
     private var repeatDelayWorkItem: DispatchWorkItem?
     private var repeatTimer: Timer?
     private var activeHeldButton: Int?
 
+    var hasRequiredPermission: Bool {
+        settings.consumeEvents ? isAccessibilityGranted : isInputMonitoringGranted
+    }
+
     init(settings: SettingsStore, audio: AudioController) {
         self.settings = settings
         self.audio = audio
+
+        settings.$consumeEvents
+            .dropFirst()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                self?.restartTapForCurrentMode()
+            }
+            .store(in: &cancellables)
+
         refreshPermissionAndStart()
     }
 
     func refreshPermissionAndStart() {
-        let granted = AXIsProcessTrusted()
-        isAccessibilityGranted = granted
+        isInputMonitoringGranted = CGPreflightListenEventAccess()
+        isAccessibilityGranted = AXIsProcessTrusted()
 
-        if granted {
+        if hasRequiredPermission {
             stopPermissionPolling()
             if eventTap == nil {
                 startEventTap()
@@ -42,13 +57,34 @@ final class MouseEventMonitor: ObservableObject {
         }
     }
 
+    func restartTapForCurrentMode() {
+        stopRepeat()
+        stopEventTap()
+        refreshPermissionAndStart()
+    }
+
+    func requestInputMonitoringPermission() {
+        let granted = CGRequestListenEventAccess()
+        isInputMonitoringGranted = granted
+        if granted {
+            refreshPermissionAndStart()
+        } else {
+            startPermissionPolling()
+        }
+    }
+
+    func openInputMonitoringSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
     func requestAccessibilityPermission() {
         let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
         let trusted = AXIsProcessTrustedWithOptions(options)
         isAccessibilityGranted = trusted
         if trusted {
-            stopPermissionPolling()
-            startEventTap()
+            refreshPermissionAndStart()
         } else {
             startPermissionPolling()
         }
@@ -71,9 +107,9 @@ final class MouseEventMonitor: ObservableObject {
         permissionPollTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
                 guard let self else { return }
-                let trusted = AXIsProcessTrusted()
-                if trusted {
-                    self.isAccessibilityGranted = true
+                self.isInputMonitoringGranted = CGPreflightListenEventAccess()
+                self.isAccessibilityGranted = AXIsProcessTrusted()
+                if self.hasRequiredPermission {
                     self.stopPermissionPolling()
                     self.startEventTap()
                 }
@@ -93,12 +129,13 @@ final class MouseEventMonitor: ObservableObject {
             (1 << CGEventType.otherMouseDown.rawValue) |
             (1 << CGEventType.otherMouseUp.rawValue)
 
+        let tapOptions: CGEventTapOptions = settings.consumeEvents ? .defaultTap : .listenOnly
         let userInfo = Unmanaged.passUnretained(self).toOpaque()
 
         guard let tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
-            options: .defaultTap,
+            options: tapOptions,
             eventsOfInterest: mask,
             callback: { proxy, type, event, refcon in
                 guard let refcon else { return Unmanaged.passUnretained(event) }

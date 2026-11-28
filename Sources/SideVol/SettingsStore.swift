@@ -101,7 +101,7 @@ final class SettingsStore: ObservableObject {
             Keys.volumeDownButton: MouseButtonOption.sideBack.rawValue,
             Keys.muteButton: MouseButtonOption.disabled.rawValue,
             Keys.stepPercent: 6.25,
-            Keys.consumeEvents: false,
+            Keys.consumeEvents: true,
             Keys.holdToRepeat: true,
             Keys.showHUD: true
         ])

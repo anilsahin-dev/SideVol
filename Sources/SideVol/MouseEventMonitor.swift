@@ -135,7 +135,8 @@ final class MouseEventMonitor: ObservableObject {
 
         let mask: CGEventMask =
             (1 << CGEventType.otherMouseDown.rawValue) |
-            (1 << CGEventType.otherMouseUp.rawValue)
+            (1 << CGEventType.otherMouseUp.rawValue) |
+            (1 << CGEventType.otherMouseDragged.rawValue)
 
         let tapOptions: CGEventTapOptions = settings.consumeEvents ? .defaultTap : .listenOnly
         let userInfo = Unmanaged.passUnretained(self).toOpaque()
@@ -263,6 +264,10 @@ final class MouseEventMonitor: ObservableObject {
             if activeHeldButton == buttonNumber {
                 stopRepeat()
             }
+            if action(for: buttonNumber) != nil {
+                return settings.consumeEvents ? nil : Unmanaged.passUnretained(event)
+            }
+        } else if type == .otherMouseDragged {
             if action(for: buttonNumber) != nil {
                 return settings.consumeEvents ? nil : Unmanaged.passUnretained(event)
             }

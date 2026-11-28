@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460">
+  <defs>
+    <linearGradient id="canvas" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="880" height="460" rx="22" fill="url(#canvas)"/>
+  <rect x="0.75" y="0.75" width="878.5" height="458.5" rx="21.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1.5"/>
+
+  <!-- Left: Menu Bar Popover Mockup -->
+  <g transform="translate(64, 34)" filter="url(#shadow)">
+    <rect width="340" height="392" rx="16" fill="#1C1F26" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+    <!-- Header -->
+    <rect x="16" y="16" width="34" height="34" rx="9" fill="#2563EB"/>
+    <circle cx="33" cy="30" r="6" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="33" y1="24" x2="33" y2="30" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+    <text x="60" y="31" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600">SideVol</text>
+    <circle cx="63" cy="43" r="3.5" fill="#22C55E"/>
+    <text x="72" y="47" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Listening to mouse</text>
+
+    <!-- Toggle -->
+    <rect x="284" y="23" width="38" height="20" rx="10" fill="#2563EB"/>
+    <circle cx="312" cy="33" r="8" fill="#FFFFFF"/>
+
+    <!-- Volume Card -->
+    <rect x="16" y="64" width="308" height="66" rx="11" fill="#262A34" stroke="#FFFFFF" stroke-opacity="0.06"/>
+    <text x="28" y="83" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500">MacBook Pro Speakers</text>
+    <text x="312" y="83" text-anchor="end" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="600">69%</text>
+    <circle cx="38" cy="108" r="11" fill="#323744"/>
+    <text x="38" y="112" text-anchor="middle" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="11">🔊</text>
+    <rect x="58" y="105" width="194" height="5" rx="2.5" fill="#3B4252"/>
+    <rect x="58" y="105" width="134" height="5" rx="2.5" fill="#3B82F6"/>
+    <circle cx="192" cy="107.5" r="7" fill="#FFFFFF"/>
+    <rect x="262" y="98" width="22" height="20" rx="5" fill="#323744"/>
+    <text x="273" y="112" text-anchor="middle" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">−</text>
+    <rect x="290" y="98" width="22" height="20" rx="5" fill="#323744"/>
+    <text x="301" y="112" text-anchor="middle" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="13" font-weight="700">+</text>
+
+    <!-- Button Mapping Card -->
+    <rect x="16" y="142" width="308" height="114" rx="11" fill="#262A34" stroke="#FFFFFF" stroke-opacity="0.06"/>
+    <text x="28" y="160" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700">BUTTON MAPPING</text>
+    <text x="312" y="160" text-anchor="end" fill="#60A5FA" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600">⇅ Swap</text>
+
+    <text x="28" y="185" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="12">Volume +</text>
+    <rect x="148" y="170" width="164" height="22" rx="6" fill="#323744"/>
+    <text x="158" y="185" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="11">Side Forward (Button 5)</text>
+
+    <text x="28" y="213" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="12">Volume −</text>
+    <rect x="148" y="198" width="164" height="22" rx="6" fill="#323744"/>
+    <text x="158" y="213" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="11">Side Back (Button 4)</text>
+
+    <text x="28" y="241" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="12">Mute</text>
+    <rect x="148" y="226" width="164" height="22" rx="6" fill="#323744"/>
+    <text x="158" y="241" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="11">Disabled</text>
+
+    <!-- Preferences Card -->
+    <rect x="16" y="268" width="308" height="86" rx="11" fill="#262A34" stroke="#FFFFFF" stroke-opacity="0.06"/>
+    <text x="28" y="288" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="12">Step Size</text>
+    <rect x="152" y="274" width="34" height="19" rx="9.5" fill="#323744"/>
+    <text x="169" y="287" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="10">3%</text>
+    <rect x="190" y="274" width="44" height="19" rx="9.5" fill="#2563EB"/>
+    <text x="212" y="287" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="10" font-weight="600">6.25%</text>
+    <rect x="238" y="274" width="36" height="19" rx="9.5" fill="#323744"/>
+    <text x="256" y="287" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="10">10%</text>
+    <rect x="278" y="274" width="36" height="19" rx="9.5" fill="#323744"/>
+    <text x="296" y="287" text-anchor="middle" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="10">12.5%</text>
+
+    <text x="28" y="317" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="11.5">Hold button to repeat</text>
+    <rect x="282" y="305" width="30" height="16" rx="8" fill="#2563EB"/>
+    <circle cx="304" cy="313" r="6" fill="#FFFFFF"/>
+
+    <text x="28" y="341" fill="#E2E8F0" font-family="-apple-system, sans-serif" font-size="11.5">Show on-screen volume HUD</text>
+    <rect x="282" y="329" width="30" height="16" rx="8" fill="#2563EB"/>
+    <circle cx="304" cy="337" r="6" fill="#FFFFFF"/>
+
+    <!-- Footer -->
+    <text x="20" y="376" fill="#64748B" font-family="-apple-system, sans-serif" font-size="11">SideVol v1.0.0</text>
+    <text x="320" y="376" text-anchor="end" fill="#CBD5E1" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="500">Quit</text>
+  </g>
+
+  <!-- Right Top: Mouse Side Button Illustration -->
+  <g transform="translate(462, 56)">
+    <text x="0" y="0" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" letter-spacing="1">DEFAULT MAPPING</text>
+
+    <!-- Stylized Mouse -->
+    <g transform="translate(18, 24)">
+      <rect x="34" y="0" width="96" height="156" rx="48" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+      <line x1="82" y1="0" x2="82" y2="56" stroke="#334155" stroke-width="1.5"/>
+      <rect x="77" y="18" width="10" height="26" rx="5" fill="#475569"/>
+      <!-- Side Button Forward (Vol +) -->
+      <rect x="28" y="48" width="9" height="28" rx="4" fill="#3B82F6"/>
+      <!-- Side Button Back (Vol -) -->
+      <rect x="28" y="84" width="9" height="28" rx="4" fill="#60A5FA"/>
+    </g>
+
+    <!-- Callout Labels -->
+    <g transform="translate(166, 72)">
+      <rect x="0" y="0" width="186" height="44" rx="10" fill="#1E293B" stroke="#3B82F6" stroke-opacity="0.6"/>
+      <text x="14" y="19" fill="#93C5FD" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">SIDE FORWARD (BTN 5)</text>
+      <text x="14" y="35" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">Volume +  (hold to repeat)</text>
+    </g>
+
+    <g transform="translate(166, 128)">
+      <rect x="0" y="0" width="186" height="44" rx="10" fill="#1E293B" stroke="#60A5FA" stroke-opacity="0.45"/>
+      <text x="14" y="19" fill="#93C5FD" font-family="-apple-system, sans-serif" font-size="11" font-weight="700">SIDE BACK (BTN 4)</text>
+      <text x="14" y="35" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">Volume −  (hold to repeat)</text>
+    </g>
+  </g>
+
+  <!-- Right Bottom: Floating Volume HUD Mockup -->
+  <g transform="translate(462, 290)">
+    <text x="0" y="0" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" letter-spacing="1">FLOATING VOLUME HUD</text>
+
+    <g transform="translate(0, 20)" filter="url(#shadow)">
+      <rect width="352" height="84" rx="18" fill="#1E2330" fill-opacity="0.92" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1"/>
+      <text x="24" y="50" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="24">🔊</text>
+      <text x="64" y="34" fill="#94A3B8" font-family="-apple-system, sans-serif" font-size="12" font-weight="500">Volume</text>
+      <text x="330" y="34" text-anchor="end" fill="#F8FAFC" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="600">69%</text>
+
+      <!-- 16-segment volume bar -->
+      <g transform="translate(64, 48)">
+        <rect x="0" y="0" width="14" height="8" rx="2.5" fill="#3B82F6"/>
+        <rect x="17" y="0" width="14" height="8" rx="2.5" fill="#3B82F6"/>
+        <rect x="34" y="0" width="14" height="8" rx="2.5" fill="#3B82F6"/>
+        <rect x="51" y="0" width="14" height="8" rx="2.5" fill="#3B82F6"/>
+        <rect x="68" y="0" width="14" height="8" rx="2.5" fill="#3B82F6"/>
+        <rect x="85" y="0" width="14" height="8" rx="2.5" fill="#3B82F6"/>
+        <rect x="102" y="0" width="14" height="8" rx="2.5" fill="#3B82F6"/>
+        <rect x="119" y="0" width="14" height="8" rx="2.5" fill="#3B82F6"/>
+        <rect x="136" y="0" width="14" height="8" rx="2.5" fill="#3B82F6"/>
+        <rect x="153" y="0" width="14" height="8" rx="2.5" fill="#3B82F6"/>
+        <rect x="170" y="0" width="14" height="8" rx="2.5" fill="#3B82F6"/>
+        <rect x="187" y="0" width="14" height="8" rx="2.5" fill="#334155"/>
+        <rect x="204" y="0" width="14" height="8" rx="2.5" fill="#334155"/>
+        <rect x="221" y="0" width="14" height="8" rx="2.5" fill="#334155"/>
+        <rect x="238" y="0" width="14" height="8" rx="2.5" fill="#334155"/>
+        <rect x="255" y="0" width="14" height="8" rx="2.5" fill="#334155"/>
+      </g>
+    </g>
+  </g>
+</svg>

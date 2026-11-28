@@ -64,11 +64,13 @@ final class MouseEventMonitor: ObservableObject {
     }
 
     func requestInputMonitoringPermission() {
+        NSApp.activate(ignoringOtherApps: true)
         let granted = CGRequestListenEventAccess()
         isInputMonitoringGranted = granted
         if granted {
             refreshPermissionAndStart()
         } else {
+            openInputMonitoringSettings()
             startPermissionPolling()
         }
     }
@@ -80,12 +82,14 @@ final class MouseEventMonitor: ObservableObject {
     }
 
     func requestAccessibilityPermission() {
+        NSApp.activate(ignoringOtherApps: true)
         let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
         let trusted = AXIsProcessTrustedWithOptions(options)
         isAccessibilityGranted = trusted
         if trusted {
             refreshPermissionAndStart()
         } else {
+            openAccessibilitySettings()
             startPermissionPolling()
         }
     }
@@ -94,6 +98,10 @@ final class MouseEventMonitor: ObservableObject {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
             NSWorkspace.shared.open(url)
         }
+    }
+
+    func revealAppInFinder() {
+        NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL])
     }
 
     func stop() {

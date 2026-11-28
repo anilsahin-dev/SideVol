@@ -50,7 +50,7 @@ final class VolumeHUDController {
     private func ensurePanel() -> NSPanel {
         if let panel { return panel }
 
-        let size = NSSize(width: 210, height: 64)
+        let size = NSSize(width: 230, height: 64)
         let panel = NSPanel(
             contentRect: NSRect(origin: .zero, size: size),
             styleMask: [.borderless, .nonactivatingPanel],
@@ -91,6 +91,7 @@ final class HUDState: ObservableObject {
 
 private struct VolumeHUDView: View {
     @ObservedObject var state: HUDState
+    private let segments = 16
 
     private var iconName: String {
         if state.isMuted || state.volume <= 0.001 {
@@ -108,14 +109,18 @@ private struct VolumeHUDView: View {
         state.isMuted ? 0 : Int((state.volume * 100).rounded())
     }
 
+    private var filledSegments: Int {
+        state.isMuted ? 0 : Int((state.volume * Float(segments)).rounded())
+    }
+
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: iconName)
-                .font(.system(size: 20, weight: .semibold))
-                .frame(width: 26)
-                .foregroundStyle(.primary)
+                .font(.system(size: 19, weight: .semibold))
+                .frame(width: 24)
+                .foregroundStyle(state.isMuted ? .secondary : .primary)
 
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 7) {
                 HStack {
                     Text(state.isMuted ? "Muted" : "Volume")
                         .font(.system(size: 11, weight: .medium))
@@ -127,25 +132,22 @@ private struct VolumeHUDView: View {
                         .foregroundStyle(.primary)
                 }
 
-                GeometryReader { geo in
-                    ZStack(alignment: .leading) {
-                        Capsule()
-                            .fill(Color.primary.opacity(0.16))
-                        Capsule()
-                            .fill(state.isMuted ? Color.secondary : Color.accentColor)
-                            .frame(width: max(4, geo.size.width * CGFloat(state.isMuted ? 0 : state.volume)))
+                HStack(spacing: 2.5) {
+                    ForEach(0..<segments, id: \.self) { index in
+                        RoundedRectangle(cornerRadius: 2, style: .continuous)
+                            .fill(index < filledSegments ? Color.accentColor : Color.primary.opacity(0.15))
+                            .frame(height: 6)
                     }
                 }
-                .frame(height: 6)
             }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-        .frame(width: 210, height: 64)
+        .frame(width: 230, height: 64)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
+                .strokeBorder(Color.white.opacity(0.2), lineWidth: 1)
         )
     }
 }
